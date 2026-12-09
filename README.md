@@ -1,11 +1,11 @@
 # ultragold – Claude-Code-Plugins
 
-Marktplatz `ultragold` mit drei Plugins von Alexander (xXUltraGoldXx).
+Marktplatz `ultragold` mit drei Plugins von xXUltraGoldXx.
 
 | Plugin | Inhalt | Quelle |
 |---|---|---|
 | `self-lern` | Skill, SessionStart-Hook und CLI `self-lern`: append-only Lerndatei, Merksätze werden beim Start geladen | [claude-self-lern](https://github.com/xXUltraGoldXx/claude-self-lern) |
-| `goldfinger` | Skill: Entwicklungs-Workflow (klein/mittel/groß), Planung, Review-Panel, Schreibregeln für Commits und Doku | [coding-workflow](https://github.com/xXUltraGoldXx/coding-workflow) |
+| `goldfinger` | Skill: Entwicklungs-Workflow (klein/mittel/groß), Planung, Review-Panel, Schreibregeln für Commits und Doku | [goldfinger](https://github.com/xXUltraGoldXx/goldfinger) |
 | `stil` | Skills `stil` und `projekt`: Design-Stile und Architekturen | [stil-bibliothek](https://github.com/xXUltraGoldXx/stil-bibliothek) |
 
 ## Installation

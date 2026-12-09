@@ -1,10 +1,10 @@
 {
   "name": "ultragold",
-  "description": "Claude-Code-Plugins von Alexander (xXUltraGoldXx)",
-  "owner": { "name": "Alexander (xXUltraGoldXx)", "url": "https://github.com/xXUltraGoldXx" },
+  "description": "Claude-Code-Plugins von xXUltraGoldXx",
+  "owner": { "name": "xXUltraGoldXx", "url": "https://github.com/xXUltraGoldXx" },
   "plugins": [
     { "name": "self-lern", "source": "./plugins/self-lern", "description": "Append-only Lerndatei mit SessionStart-Hook und CLI", "version": "1.0.0", "license": "MIT", "homepage": "https://github.com/xXUltraGoldXx/claude-self-lern" },
-    { "name": "goldfinger", "source": "./plugins/goldfinger", "description": "Entwicklungs-Skill mit Stufen, Review-Panel und Schreibregeln", "version": "2.0.0", "license": "MIT", "homepage": "https://github.com/xXUltraGoldXx/coding-workflow" },
+    { "name": "goldfinger", "source": "./plugins/goldfinger", "description": "Entwicklungs-Skill mit Stufen, Review-Panel und Schreibregeln", "version": "2.0.0", "license": "MIT", "homepage": "https://github.com/xXUltraGoldXx/goldfinger" },
     { "name": "stil", "source": "./plugins/stil", "description": "Design-Stile und Architekturen aus der stil-bibliothek", "version": "1.0.0", "license": "MIT", "homepage": "https://github.com/xXUltraGoldXx/stil-bibliothek" }
   ]
 }

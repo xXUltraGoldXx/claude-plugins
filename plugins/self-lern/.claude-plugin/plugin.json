@@ -3,7 +3,7 @@
   "description": "Append-only Lerndatei: Merksaetze beim Sessionstart laden, nach jeder Aufgabe Rueckschau anhaengen (Skill, SessionStart-Hook, CLI).",
   "version": "1.0.1",
   "author": {
-    "name": "Alexander (xXUltraGoldXx)",
+    "name": "xXUltraGoldXx",
     "url": "https://github.com/xXUltraGoldXx"
   },
   "license": "MIT",
