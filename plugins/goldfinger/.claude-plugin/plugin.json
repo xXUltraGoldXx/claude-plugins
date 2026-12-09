@@ -1,0 +1,12 @@
+{
+  "name": "goldfinger",
+  "description": "Entwicklungs-Skill: Planung vor Umsetzung, Stufen klein/mittel/groß, Review-Panel, Modulregeln und Schreibregeln gegen KI-Klang in Commits, Doku und Kommentaren.",
+  "version": "2.0.0",
+  "author": {
+    "name": "xXUltraGoldXx",
+    "url": "https://github.com/xXUltraGoldXx"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/xXUltraGoldXx/coding-workflow",
+  "repository": "https://github.com/xXUltraGoldXx/coding-workflow"
+}
