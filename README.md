@@ -1,6 +1,6 @@
 # ultragold – Claude-Code-Plugins
 
-Marktplatz `ultragold` mit drei Plugins von xXUltraGoldXx.
+Marktplatz `ultragold` mit drei Plugins von xXUltraGoldXx. English: [README.en.md](README.en.md).
 
 | Plugin | Inhalt | Quelle |
 |---|---|---|
@@ -25,15 +25,22 @@ Auf der Shell: `claude plugin marketplace add xXUltraGoldXx/claude-plugins` und 
 - **goldfinger**: ersetzt `coding-workflow`, keine Einrichtung nötig.
 - **stil**: enthält keine Stildaten. Die Skills nutzen die öffentliche [stil-bibliothek](https://github.com/xXUltraGoldXx/stil-bibliothek) (Umgebungsvariable `STIL_BIBLIOTHEK` oder `git clone` nach `~/.claude/stil-bibliothek`, nach Rückfrage).
 
-Lizenz: MIT, je Plugin als `LICENSE` im Plugin-Ordner (`stil` zusätzlich CC BY 4.0 für Texte der Bibliothek).
+Lizenz: MIT, siehe [LICENSE](LICENSE) und je Plugin im Plugin-Ordner (`stil` zusätzlich CC BY 4.0 für Texte der Bibliothek).
 
-## English
-
-Plugin marketplace `ultragold` with three plugins: `self-lern` (append-only lessons-learned file with SessionStart hook and CLI), `goldfinger` (development workflow skill with writing rules for commits and docs) and `stil` (design style and architecture skills backed by the public stil-bibliothek, fetched via git clone, no style data bundled).
+## Aktualisieren und entfernen
 
 ```
-/plugin marketplace add xXUltraGoldXx/claude-plugins
-/plugin install self-lern@ultragold
+claude plugin marketplace update ultragold      # Katalog neu holen
+claude plugin update <name>@ultragold           # Plugin aktualisieren, danach Sitzung neu starten
+claude plugin uninstall <name>@ultragold
+claude plugin marketplace remove ultragold      # entfernt den Marktplatz samt Plugins
 ```
 
-MIT licensed (see each plugin's `LICENSE`).
+## Prüfen
+
+```bash
+python3 scripts/check.py
+claude plugin validate --strict .
+```
+
+Beides läuft auch in GitHub Actions. `plugins/self-lern` und `plugins/goldfinger` sind Kopien aus den oben verlinkten Repos; Änderungen dort zuerst.
