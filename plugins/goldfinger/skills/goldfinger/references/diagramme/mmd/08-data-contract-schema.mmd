@@ -1,22 +1,22 @@
 classDiagram
-    class DO1_SourceList {
-        +Source[] sources
-        +string topic
+    class DO1_Quellenliste {
+        +Quelle[] quellen
+        +string thema
     }
-    class Source {
+    class Quelle {
         +string id
         +string url
-        +string quote  «verbatim from the page»
-        +string relevance
+        +string zitat  «wörtlich von der Seite»
+        +string relevanz
     }
     class DO2_Factsheet {
-        +Fact[] facts
+        +Fakt[] fakten
     }
-    class Fact {
-        +string statement
-        +string source_id  «FK to Source.id»
-        +string quote
+    class Fakt {
+        +string aussage
+        +string quelle_id  «FK auf Quelle.id»
+        +string zitat
     }
-    DO1_SourceList "1" o-- "n" Source
-    DO2_Factsheet "1" o-- "n" Fact
-    Source <.. Fact : substantiated by
+    DO1_Quellenliste "1" o-- "n" Quelle
+    DO2_Factsheet "1" o-- "n" Fakt
+    Quelle <.. Fakt : belegt durch

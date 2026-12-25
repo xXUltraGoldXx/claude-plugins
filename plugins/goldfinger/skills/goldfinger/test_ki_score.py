@@ -117,6 +117,28 @@ class Schreibregeln(unittest.TestCase):
             git('commit', '-q', '--amend', '-m', '#1 Cut dead branch')
             self.assertEqual(ks.main(['--repo', d]), 0)
 
+    def test_basis_ist_abzweigpunkt_vom_hauptbranch(self):
+        for haupt in ('main', 'master'):
+            with self.subTest(haupt), tempfile.TemporaryDirectory() as d:
+                def git(*a):
+                    subprocess.run(['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t'] + list(a), check=True, capture_output=True)
+
+                def commit(datei, text, betreff):
+                    open(os.path.join(d, datei), 'w').write(text)
+                    git('add', datei)
+                    git('commit', '-qm', betreff)
+
+                git('init', '-q', '-b', haupt)
+                commit('a.py', SCHLICHT, 'Add base')
+                git('checkout', '-qb', 'feat')
+                commit('b.py', SCHLICHT, 'Add copy')
+                git('checkout', '-q', haupt)
+                commit('a.py', 'x = 1\n', 'Shrink base')
+                self.assertEqual(ks.standard_basis(d), 'HEAD')
+                git('checkout', '-q', 'feat')
+                nach, _ = ks.diff_zeilen(d, None)
+                self.assertEqual(list(nach), ['b.py'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,7 +4,7 @@
 Kein KI-Detektor. Zaehlt simple Muster in hinzugefuegten Zeilen und vergleicht ihre Dichte (pro 100 Zeilen)
 mit unveraenderten Nachbardateien desselben Repos. Bewertet wird nur die Abweichung nach oben.
 
-  ki-score.py                       git diff gegen main (sonst HEAD)
+  ki-score.py                       Diff seit der Abzweigung von main/master (dort selbst: offene Aenderungen)
   ki-score.py --basis main..feat    beliebiger git-diff-Bereich
   ki-score.py --datei a.py b.php    ganze Dateien als "hinzugefuegt"
   ki-score.py --grenze 20           Exit 1, wenn Score darueber
@@ -152,12 +152,26 @@ def lies(pfad):
         return []
 
 
+def standard_basis(wurzel):
+    """Abzweigpunkt vom Hauptbranch; 'HEAD' auf dem Hauptbranch selbst oder wenn es keinen gibt.
+
+    Der Abzweigpunkt statt der Branch-Spitze, sonst zaehlen neuere Commits des Hauptbranchs als eigene Zeilen.
+    """
+    ast = git(['rev-parse', '--abbrev-ref', 'HEAD'], wurzel).strip()
+    origin = git(['symbolic-ref', '-q', '--short', 'refs/remotes/origin/HEAD'], wurzel).strip()
+    if ast in ('main', 'master', origin.removeprefix('origin/')):
+        return 'HEAD'
+    for kandidat in ('main', 'master', origin):
+        if kandidat:
+            abzweig = git(['merge-base', kandidat, 'HEAD'], wurzel).strip()
+            if abzweig:
+                return abzweig[:10]
+    return 'HEAD'
+
+
 def diff_zeilen(wurzel, basis):
     """-> {datei: [(nr, text)]} nur hinzugefuegte Zeilen"""
-    if basis is None:
-        hat_main = subprocess.run(['git', '-C', wurzel, 'rev-parse', '--verify', '-q', 'main'], capture_output=True).returncode == 0
-        ast = git(['rev-parse', '--abbrev-ref', 'HEAD'], wurzel).strip()
-        basis = 'main' if hat_main and ast != 'main' else 'HEAD'
+    basis = basis or standard_basis(wurzel)
     out = git(['diff', '-U0', '--no-color', '--no-ext-diff'] + basis.split(), wurzel)
     ergebnis, datei, nr = {}, None, 0
     for z in out.splitlines():
@@ -252,9 +266,8 @@ def pruefe_betreff(betreff, text):
 def commit_verstoesse(wurzel, basis):
     """-> [(kurzhash, betreff, [verstoesse])] fuer Commits des Bereichs; nichts bei HEAD/leerem Bereich"""
     if basis is None:
-        hat_main = subprocess.run(['git', '-C', wurzel, 'rev-parse', '--verify', '-q', 'main'], capture_output=True).returncode == 0
-        ast = git(['rev-parse', '--abbrev-ref', 'HEAD'], wurzel).strip()
-        bereich = 'main..HEAD' if hat_main and ast != 'main' else None
+        abzweig = standard_basis(wurzel)
+        bereich = abzweig + '..HEAD'
     else:
         bereich = basis.split()[0] + '..HEAD' if len(basis.split()) == 1 and '..' not in basis else basis.replace(' ', '..')
     if not bereich or bereich == 'HEAD..HEAD':
